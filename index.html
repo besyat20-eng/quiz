@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Как хорошо ты меня знаешь?</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    text-align: center;
+    padding: 20px;
+  }
+  .question {
+    background: rgba(0,0,0,0.2);
+    padding: 15px;
+    margin: 15px auto;
+    border-radius: 10px;
+    max-width: 500px;
+  }
+  button {
+    padding: 12px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+  }
+</style>
+</head>
+
+<body>
+<h1>🤔 Как хорошо ты меня знаешь?</h1>
+
+<div class="question">
+  <p>1️⃣ Мой любимый цвет?</p>
+  <input type="radio" name="q1"> Синий<br>
+  <input type="radio" name="q1" data-correct> Чёрный<br>
+  <input type="radio" name="q1"> Красный
+</div>
+
+<div class="question">
+  <p>2️⃣ Моя любимая игра?</p>
+  <input type="radio" name="q2" data-correct> Cyberpunk 2077<br>
+  <input type="radio" name="q2"> GTA V<br>
+  <input type="radio" name="q2"> Minecraft
+</div>
+
+<div class="question">
+  <p>3️⃣ Что я выберу?</p>
+  <input type="radio" name="q3"> Кино 🎬<br>
+  <input type="radio" name="q3" data-correct> Сон 😴<br>
+  <input type="radio" name="q3"> Прогулку 🚶
+</div>
+
+<br>
+<button onclick="check()">Проверить результат</button>
+
+<h2 id="result"></h2>
+
+<script>
+function check() {
+  let correct = document.querySelectorAll('[data-correct]:checked').length;
+  let total = document.querySelectorAll('.question').length;
+
+  let text = `Твой результат: ${correct}/${total} — `;
+  if (correct === total) text += "ты знаешь меня идеально 💙";
+  else if (correct >= total/2) text += "неплохо, но есть над чем работать 😉";
+  else text += "мы срочно должны больше общаться 😅";
+
+  document.getElementById("result").innerText = text;
+}
+</script>
+</body>
+</html>
